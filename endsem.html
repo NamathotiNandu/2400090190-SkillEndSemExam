@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Student Marks Table</title>
+  <style>
+    table {
+      border-collapse: collapse;
+      width: 60%;
+      margin: 20px auto;
+    }
+    th, td {
+      border: 1px solid #ccc;
+      padding: 8px;
+      text-align: center;
+    }
+    th {
+      cursor: pointer;
+      background-color: #f2f2f2;
+    }
+  </style>
+</head>
+<body>
+
+<h2 style="text-align:center;">Student Marks Table</h2>
+
+<table id="marksTable" border="1">
+  <thead>
+    <tr>
+      <th onclick="sortTable(0)">Student Name</th>
+      <th onclick="sortTable(1)">Marks</th>
+      <th onclick="sortTable(2)">Grade</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>N.Nandu</td><td>70</td><td>A</td></tr>
+    <tr><td>B.Praveen</td><td>82</td><td>B</td></tr>
+    <tr><td>T.Narendra</td><td>88</td><td>A</td></tr>
+    <tr><td>M.Geetha Madhuri</td><td>90</td><td>C</td></tr>
+    <tr><td>P.Hashma</td><td>95</td><td>D</td></tr>
+  </tbody>
+</table>
+
+<script>
+function sortTable(n) {
+  let table = document.getElementById("marksTable");
+  let rows = Array.from(table.rows).slice(1);
+  let asc = table.asc = !table.asc;
+  rows.sort((rowA, rowB) => {
+    let cellA = rowA.cells[n].innerText;
+    let cellB = rowB.cells[n].innerText;
+    if (!isNaN(cellA) && !isNaN(cellB)) {
+      return (Number(cellA) - Number(cellB)) * (asc ? 1 : -1);
+    }
+    return cellA.localeCompare(cellB) * (asc ? 1 : -1);
+  });
+  rows.forEach(row => table.appendChild(row));
+}
+</script>
+
+</body>
+</html>
